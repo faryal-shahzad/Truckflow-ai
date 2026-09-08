@@ -11,11 +11,12 @@ import {
   Search,
   Brain,
   Handshake,
-  Workflow,
   FileScan,
   Truck as TruckIcon,
   CheckCircle2,
-  ArrowRight,
+  UserCheck,
+  FileText,
+  ScanLine,
 } from "lucide-react";
 import Link from "next/link";
 import {
@@ -24,20 +25,11 @@ import {
   STAGE_LABELS,
   DemoStageKey,
 } from "@/lib/demo-script";
-import { candidateLoads } from "@/lib/demo-data";
-import { formatCurrency } from "@/lib/utils";
-
-const OPS_STAGES = [
-  "Load Booked",
-  "Driver Notified",
-  "Pickup Reminder",
-  "Pickup Confirmed",
-  "In Transit",
-  "Delivery Reminder",
-  "POD Requested",
-  "POD Received",
-  "Load Closed",
-];
+import { candidateLoads, businessImpact } from "@/lib/demo-data";
+import { cn, formatCurrency } from "@/lib/utils";
+import TruckHero from "./TruckHero";
+import TruckOnRoad from "./TruckOnRoad";
+import LoadingDockScene from "./LoadingDockScene";
 
 export default function DemoModal({ onClose }: { onClose: () => void }) {
   const [stepIndex, setStepIndex] = useState(0);
@@ -182,7 +174,7 @@ export default function DemoModal({ onClose }: { onClose: () => void }) {
           {STAGE_ORDER.map((s, i) => (
             <div
               key={s}
-              className={`h-1 flex-1 min-w-[16px] rounded-full transition-colors ${
+              className={`h-1 flex-1 min-w-[10px] rounded-full transition-colors ${
                 i < stageProgressIndex
                   ? "bg-accent-teal"
                   : i === stageProgressIndex
@@ -259,6 +251,59 @@ export default function DemoModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** A light "floating" information panel over the dark cinematic scene. */
+function Panel({
+  children,
+  className,
+  style,
+  tone = "default",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+  tone?: "default" | "accent";
+}) {
+  return (
+    <div
+      style={style}
+      className={cn(
+        "rounded-xl border text-left shadow-xl",
+        tone === "accent"
+          ? "border-accent-tealSoft/30 bg-teal-50 text-navy-900"
+          : "border-steel-200 bg-steel-50 text-navy-900",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** A scene built from a large illustration with a light panel overlaid near the bottom. */
+function VisualScene({
+  eyebrow,
+  illustration,
+  panel,
+}: {
+  eyebrow: string;
+  illustration: React.ReactNode;
+  panel: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto flex h-full max-w-2xl flex-col justify-center gap-4 animate-fade-in">
+      <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-accent-teal">
+        {eyebrow}
+      </p>
+      <div className="relative">
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+          {illustration}
+        </div>
+        <div className="relative z-10 mx-4 -mt-10 sm:mx-8">{panel}</div>
+      </div>
+    </div>
+  );
+}
+
 function SceneShell({
   eyebrow,
   title,
@@ -309,6 +354,15 @@ function AgentBadge({
   );
 }
 
+function HumanApprovalTag() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
+      <UserCheck size={12} />
+      Human approval required
+    </span>
+  );
+}
+
 function StageScene({ stage }: { stage: DemoStageKey }) {
   switch (stage) {
     case "INTRO":
@@ -328,22 +382,30 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
 
     case "TRUCK_AVAILABLE":
       return (
-        <SceneShell eyebrow="Fleet Status" title="Truck #27 · Dallas, TX">
-          <div className="w-full max-w-sm rounded-xl border border-white/10 bg-navy-700 p-5 text-left">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-sm font-bold">
-                <TruckIcon size={15} className="text-accent-teal" /> Truck #27
-              </span>
-              <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-                Available Tomorrow
-              </span>
+        <VisualScene
+          eyebrow="Fleet Status"
+          illustration={
+            <div className="px-6 pt-8">
+              <TruckHero />
             </div>
-            <div className="mt-3 space-y-1 text-sm text-steel-300">
-              <p>Dry Van · Dallas, TX</p>
-              <p>Available: Tomorrow, 8:00 AM</p>
-            </div>
-          </div>
-        </SceneShell>
+          }
+          panel={
+            <Panel className="mx-auto max-w-sm p-5">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-sm font-bold">
+                  <TruckIcon size={15} className="text-accent-tealSoft" /> Truck #27
+                </span>
+                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                  Available Tomorrow
+                </span>
+              </div>
+              <div className="mt-3 space-y-1 text-sm text-steel-600">
+                <p>Dry Van · Dallas, TX</p>
+                <p>Available: Tomorrow, 8:00 AM</p>
+              </div>
+            </Panel>
+          }
+        />
       );
 
     case "LOAD_SEARCH":
@@ -378,27 +440,27 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {candidateLoads.map((l, i) => (
-              <div
+              <Panel
                 key={l.id}
-                className="animate-fade-in rounded-xl border border-white/10 bg-navy-700 p-4"
-                style={{ animationDelay: `${i * 0.25}s` }}
+                className="animate-fade-in p-4"
+                style={{ animationDelay: `${i * 0.25}s` } as React.CSSProperties}
               >
                 <p className="mono text-[11px] text-steel-400">
                   LOAD #{l.number}
                 </p>
-                <p className="mt-1 text-sm font-bold">
+                <p className="mt-1 text-sm font-bold text-navy-900">
                   {l.pickup.split(",")[0]} → {l.delivery.split(",")[0]}
                 </p>
-                <p className="mt-2 text-lg font-extrabold text-accent-teal">
+                <p className="mt-2 text-lg font-extrabold text-accent-tealSoft">
                   {formatCurrency(l.rate)}
                 </p>
-                <p className="text-xs text-steel-400">
+                <p className="text-xs text-steel-500">
                   {l.loadedMiles} mi loaded · {l.deadheadMiles} mi deadhead
                 </p>
-                <div className="mt-2 text-xs font-bold text-white">
+                <div className="mt-2 text-xs font-bold text-navy-900">
                   Score {l.score}/100
                 </div>
-              </div>
+              </Panel>
             ))}
           </div>
         </div>
@@ -408,15 +470,20 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
       return (
         <SceneShell eyebrow="Load Intelligence" title="Recommendation: Load #1847">
           <AgentBadge icon={Brain} label="Load Intelligence" />
-          <div className="w-full max-w-sm space-y-2 rounded-xl border border-white/10 bg-navy-700 p-5 text-left">
-            <Row label="Score" value="91 / 100" highlight />
-            <Row label="Recommended Counter" value={formatCurrency(3150)} />
-            <Row label="Minimum Acceptable" value={formatCurrency(2950)} />
-            <p className="pt-2 text-xs leading-relaxed text-steel-400">
+          <Panel className="w-full max-w-sm p-5">
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <Stat label="Rate" value={formatCurrency(3450)} />
+              <Stat label="Miles" value="635" />
+              <Stat label="Deadhead" value="42 mi" />
+              <Stat label="Effective RPM" value="$5.10" />
+              <Stat label="Fuel Impact" value={formatCurrency(390)} />
+              <Stat label="Score" value="91 / 100" accent />
+            </div>
+            <p className="mt-3 border-t border-steel-200 pt-3 text-xs leading-relaxed text-steel-600">
               Low deadhead, strong lane fit, favorable delivery window, and
               sufficient margin.
             </p>
-          </div>
+          </Panel>
         </SceneShell>
       );
 
@@ -424,34 +491,44 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
       return (
         <SceneShell eyebrow="Rate Negotiator" title="Preparing broker message">
           <AgentBadge icon={Handshake} label="Rate Negotiator" />
-          <div className="grid w-full max-w-md grid-cols-2 gap-3 text-left">
-            <div className="rounded-xl border border-white/10 bg-navy-700 p-4">
-              <p className="text-xs text-steel-400">Broker Offer</p>
-              <p className="mt-1 text-xl font-extrabold">{formatCurrency(2850)}</p>
-            </div>
-            <div className="rounded-xl border border-accent-teal/30 bg-accent-teal/10 p-4">
-              <p className="text-xs text-accent-teal">AI Target</p>
-              <p className="mt-1 text-xl font-extrabold text-accent-teal">
-                {formatCurrency(3150)}
+          <div className="grid w-full max-w-md grid-cols-3 gap-2.5 text-center">
+            <Panel className="p-3">
+              <p className="text-[10px] uppercase tracking-wide text-steel-500">Broker Offer</p>
+              <p className="mt-1 text-lg font-extrabold text-navy-900">{formatCurrency(3450)}</p>
+            </Panel>
+            <Panel tone="accent" className="p-3">
+              <p className="text-[10px] uppercase tracking-wide text-accent-tealSoft">AI Target</p>
+              <p className="mt-1 text-lg font-extrabold text-accent-tealSoft">{formatCurrency(3650)}</p>
+            </Panel>
+            <Panel className="p-3">
+              <p className="text-[10px] uppercase tracking-wide text-steel-500">AI Floor</p>
+              <p className="mt-1 text-lg font-extrabold text-navy-900">{formatCurrency(3250)}</p>
+            </Panel>
+          </div>
+          <Panel className="w-full max-w-md p-5">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-steel-500">
+                AI-Generated Message
               </p>
+              <HumanApprovalTag />
             </div>
-          </div>
-          <div className="w-full max-w-md rounded-xl border border-white/10 bg-navy-700 p-4 text-left text-sm text-steel-200">
-            &ldquo;Hi, we can cover this load today. Given the deadhead and
-            delivery requirements, can you do $3,150?&rdquo;
-          </div>
+            <p className="text-sm text-steel-700">
+              &ldquo;Hi, we can cover this load today. Given the deadhead and
+              delivery requirements, can you do $3,650?&rdquo;
+            </p>
+          </Panel>
         </SceneShell>
       );
 
     case "BROKER_RESPONSE":
       return (
         <SceneShell eyebrow="Broker Reply" title="Broker responds">
-          <div className="w-full max-w-md rounded-xl border border-white/10 bg-navy-700 p-4 text-left">
-            <p className="text-xs font-semibold text-steel-400">BROKER</p>
-            <p className="mt-1 text-lg font-semibold text-steel-100">
-              &ldquo;Can you meet us at $3,000?&rdquo;
+          <Panel className="w-full max-w-md p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-steel-500">Broker</p>
+            <p className="mt-1 text-lg font-semibold text-navy-900">
+              &ldquo;Can you meet us at $3,550?&rdquo;
             </p>
-          </div>
+          </Panel>
           <div className="flex items-center gap-2 text-sm text-accent-teal">
             <CheckCircle2 size={16} />
             Counter is within acceptable range
@@ -468,66 +545,185 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
           <h3 className="text-3xl font-extrabold tracking-tight text-emerald-300">
             LOAD BOOKED
           </h3>
-          <p className="text-steel-300">Load #1847 · {formatCurrency(3000)} · Dallas, TX → Oklahoma City, OK</p>
+          <p className="text-steel-300">Load #1847 · {formatCurrency(3550)} · Dallas, TX → Atlanta, GA</p>
         </div>
       );
 
-    case "OPERATIONS":
+    case "LOADING":
       return (
-        <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center gap-5 animate-fade-in">
-          <AgentBadge icon={Workflow} label="Operations Coordinator" />
-          <div className="text-center">
-            <h3 className="text-2xl font-extrabold tracking-tight">
-              Coordinating the workflow
-            </h3>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-3">
-            {OPS_STAGES.map((s, i) => (
-              <div key={s} className="flex items-center">
-                <span
-                  className="animate-fade-in rounded-full border border-white/10 bg-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-200"
-                  style={{ animationDelay: `${i * 0.35}s` }}
-                >
-                  {s}
-                </span>
-                {i < OPS_STAGES.length - 1 && (
-                  <ArrowRight size={12} className="mx-1 text-steel-500" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <VisualScene
+          eyebrow="Operations Coordinator"
+          illustration={<LoadingDockScene variant="loading" />}
+          panel={
+            <Panel className="mx-auto max-w-sm p-5">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-steel-500">
+                At the Dock
+              </p>
+              <ul className="space-y-1.5 text-sm">
+                {["Pickup confirmed", "Driver notified", "Freight loaded"].map((t) => (
+                  <li key={t} className="flex items-center gap-2 text-navy-900">
+                    <CheckCircle2 size={14} className="text-accent-tealSoft" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          }
+        />
+      );
+
+    case "IN_TRANSIT":
+      return (
+        <VisualScene
+          eyebrow="Operations Coordinator"
+          illustration={<TruckOnRoad />}
+          panel={
+            <Panel className="mx-auto max-w-sm p-5 text-center">
+              <p className="text-sm font-extrabold tracking-tight text-navy-900">
+                IN TRANSIT
+              </p>
+              <p className="mt-1 text-sm text-steel-600">Route: Dallas, TX → Atlanta, GA</p>
+            </Panel>
+          }
+        />
       );
 
     case "DOCUMENT_PROCESSING":
       return (
         <SceneShell eyebrow="Document AI" title="Extracting Rate Confirmation">
           <AgentBadge icon={FileScan} label="Document AI" />
-          <div className="grid w-full max-w-md grid-cols-2 gap-x-6 gap-y-2 rounded-xl border border-white/10 bg-navy-700 p-5 text-left text-sm">
-            <Field label="Load Number" value="1847" />
-            <Field label="Broker" value="Summit Freight" />
-            <Field label="Rate" value={formatCurrency(3000)} />
-            <Field label="Commodity" value="Dry Goods" />
+          <div className="flex gap-2">
+            {["Rate Confirmation", "BOL", "POD"].map((doc, i) => (
+              <span
+                key={doc}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
+                  i === 0
+                    ? "bg-accent-teal/15 text-accent-teal"
+                    : "border border-white/10 bg-navy-700 text-steel-300"
+                )}
+              >
+                <FileText size={12} />
+                {doc}
+              </span>
+            ))}
           </div>
+          <Panel className="w-full max-w-md p-5">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+              <Field label="Load Number" value="1847" />
+              <Field label="Broker" value="Summit Freight" />
+              <Field label="Rate" value={formatCurrency(3550)} />
+              <Field label="Commodity" value="Dry Goods" />
+            </div>
+          </Panel>
           <div className="flex items-center gap-2 text-sm text-emerald-300">
-            <CheckCircle2 size={15} /> Load record updated automatically
+            <CheckCircle2 size={15} /> Document processed — load record updated
           </div>
         </SceneShell>
       );
 
-    case "IMPACT":
+    case "POD_REVIEW":
+      return (
+        <SceneShell eyebrow="Document AI" title="POD Uploaded">
+          <AgentBadge icon={ScanLine} label="Document AI" />
+          <Panel className="w-full max-w-sm p-5">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-steel-500">
+              AI checks
+            </p>
+            <ul className="space-y-1.5 text-sm">
+              {[
+                "Load number",
+                "Location",
+                "Date & time",
+                "Signature",
+                "Damage notation",
+                "Missing information",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2 text-navy-900">
+                  <CheckCircle2 size={14} className="text-accent-tealSoft" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+          <div className="flex flex-col items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-teal/15 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-accent-teal">
+              POD Accepted for Review
+            </span>
+            <p className="max-w-xs text-center text-[11px] text-steel-500">
+              Demo only — not a legal certification of the delivery.
+            </p>
+          </div>
+        </SceneShell>
+      );
+
+    case "DELIVERY":
+      return (
+        <VisualScene
+          eyebrow="Operations Coordinator"
+          illustration={<LoadingDockScene variant="delivery" />}
+          panel={
+            <Panel className="mx-auto max-w-sm p-5 text-center">
+              <p className="text-sm font-extrabold tracking-tight text-emerald-700">
+                DELIVERED ✓
+              </p>
+              <p className="mt-1 text-sm text-steel-600">Freight unloaded at destination</p>
+            </Panel>
+          }
+        />
+      );
+
+    case "COMPLETED":
       return (
         <div className="flex h-full flex-col items-center justify-center gap-8 text-center animate-fade-in">
-          <div className="grid grid-cols-3 gap-6 sm:gap-10">
-            <Stat value="5" label="AI Agents" />
-            <Stat value="1" label="Connected Workflow" />
-            <Stat value="18.5 hrs" label="Saved / Week (DEMO)" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+            <CheckCircle2 size={32} />
+          </div>
+          <h3 className="text-2xl font-extrabold tracking-tight text-emerald-300 sm:text-3xl">
+            LOAD COMPLETED
+          </h3>
+          <Panel className="w-full max-w-2xl p-6">
+            <p className="mb-3 inline-block rounded-full bg-navy-900 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-accent-teal">
+              Simulated Demo Metrics
+            </p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+              <Stat label="Time Saved" value={`${businessImpact.timeSavedHrsPerWeek} hrs`} />
+              <Stat label="Loads Analyzed" value={String(businessImpact.loadsAnalyzed)} />
+              <Stat label="Negotiations" value={String(businessImpact.negotiationsPrepared)} />
+              <Stat label="Documents" value={String(businessImpact.documentsProcessed)} />
+              <Stat
+                label="Revenue Opportunity"
+                value={`$${businessImpact.revenueOpportunity.toLocaleString()}`}
+                accent
+              />
+            </div>
+          </Panel>
+        </div>
+      );
+
+    case "FINAL_BRAND":
+      return (
+        <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center gap-6 text-center animate-fade-in">
+          <div className="w-full max-w-md opacity-90">
+            <TruckHero />
           </div>
           <h3 className="max-w-lg text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl">
-            One workflow. Five AI agents.
-            <br />
-            Less repetitive work.
+            Give your dispatch operation an AI operations team.
           </h3>
+          <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm text-steel-300">
+            {[
+              "Find better loads",
+              "Analyze profitability",
+              "Negotiate smarter",
+              "Coordinate operations",
+              "Close the load",
+            ].map((t, i, arr) => (
+              <li key={t} className="flex items-center gap-2">
+                {t}
+                {i < arr.length - 1 && <span className="text-steel-600">·</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       );
 
@@ -536,23 +732,28 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
   }
 }
 
-function Row({
+function Stat({
   label,
   value,
-  highlight,
+  accent,
 }: {
   label: string;
   value: string;
-  highlight?: boolean;
+  accent?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between">
-      <span className="text-sm text-steel-400">{label}</span>
-      <span
-        className={`text-sm font-bold ${highlight ? "text-accent-teal" : "text-white"}`}
+    <div>
+      <p
+        className={cn(
+          "text-base font-extrabold",
+          accent ? "text-accent-tealSoft" : "text-navy-900"
+        )}
       >
         {value}
-      </span>
+      </p>
+      <p className="mt-0.5 text-[10px] uppercase tracking-wide text-steel-500">
+        {label}
+      </p>
     </div>
   );
 }
@@ -563,18 +764,7 @@ function Field({ label, value }: { label: string; value: string }) {
       <p className="text-[10px] font-semibold uppercase tracking-wide text-steel-500">
         {label}
       </p>
-      <p className="font-semibold text-white">{value}</p>
-    </div>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <p className="text-3xl font-extrabold text-accent-teal sm:text-4xl">
-        {value}
-      </p>
-      <p className="mt-1 text-xs font-medium text-steel-400">{label}</p>
+      <p className="font-semibold text-navy-900">{value}</p>
     </div>
   );
 }
@@ -593,7 +783,7 @@ function EndScreen({
           TruckFlow <span className="text-accent-teal">AI</span>
         </h2>
         <p className="mt-4 text-lg font-semibold text-steel-200">
-          One workflow. Five AI agents. Less repetitive work.
+          From available truck to completed load — coordinated by AI.
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">

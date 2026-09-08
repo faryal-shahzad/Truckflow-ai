@@ -38,10 +38,35 @@ export default function TruckHero() {
         {/* ambient glow */}
         <ellipse cx="460" cy="260" rx="380" ry="180" fill="url(#glow)" />
 
+        {/* distant warehouse / distribution center silhouette */}
+        <g opacity="0.5">
+          <rect x="600" y="90" width="260" height="100" fill="#131b2b" />
+          <path d="M600 90 L730 55 L860 90 Z" fill="#131b2b" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <rect key={i} x={620 + i * 46} y={130} width="26" height="40" fill="#0a0e1a" />
+          ))}
+          <rect x="612" y="184" width="60" height="10" fill="#0a0e1a" />
+        </g>
+
+        {/* stacked shipping containers, far left */}
+        <g opacity="0.55">
+          <rect x="24" y="150" width="90" height="46" rx="2" fill="#152131" stroke="#1f2c40" strokeWidth="1.5" />
+          <rect x="40" y="104" width="90" height="46" rx="2" fill="#182640" stroke="#233047" strokeWidth="1.5" />
+          <line x1="24" y1="173" x2="114" y2="173" stroke="#1f2c40" strokeWidth="1" />
+          <line x1="40" y1="127" x2="130" y2="127" stroke="#233047" strokeWidth="1" />
+        </g>
+
         {/* route grid lines */}
         <g stroke="#14b8a6" strokeOpacity="0.18" strokeWidth="1.5">
           <line x1="0" y1="120" x2="900" y2="120" />
           <line x1="0" y1="180" x2="900" y2="180" />
+        </g>
+
+        {/* motion streaks — trailing behind the cab to suggest forward movement */}
+        <g stroke="#c7d0db" strokeLinecap="round">
+          <line x1="60" y1="272" x2="130" y2="272" strokeWidth="3" strokeOpacity="0.35" />
+          <line x1="30" y1="288" x2="120" y2="288" strokeWidth="2.5" strokeOpacity="0.25" />
+          <line x1="70" y1="304" x2="150" y2="304" strokeWidth="2" strokeOpacity="0.18" />
         </g>
 
         {/* route path */}

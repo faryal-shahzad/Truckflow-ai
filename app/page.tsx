@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { useDemo } from "@/lib/demo-context";
 import TruckHero from "@/components/TruckHero";
+import TruckOnRoad from "@/components/TruckOnRoad";
+import LoadingDockScene from "@/components/LoadingDockScene";
 import AgentCard from "@/components/AgentCard";
 import PricingCard from "@/components/PricingCard";
 import { agents, businessImpact } from "@/lib/demo-data";
@@ -92,7 +94,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mx-auto mt-14 flex max-w-4xl flex-wrap items-start justify-center divide-x divide-steel-100">
             {[
               { icon: Radar, label: "Searching load boards" },
               { icon: Clock, label: "Manually calculating rates" },
@@ -101,11 +103,9 @@ export default function LandingPage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="card flex flex-col items-center gap-3 p-5 text-center"
+                className="flex w-1/2 flex-col items-center gap-3 px-4 py-4 text-center sm:w-auto sm:flex-1"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-steel-100 text-steel-500">
-                  <item.icon size={18} />
-                </div>
+                <item.icon size={22} className="text-steel-400" />
                 <p className="text-sm font-medium text-steel-600">
                   {item.label}
                 </p>
@@ -162,6 +162,39 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ================= REAL OPERATIONS ================= */}
+      <section className="overflow-hidden bg-navy-900 py-20 text-white sm:py-24">
+        <div className="container-lg grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
+              Behind the Software
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Real trucking operations, not an abstraction
+            </h2>
+            <p className="mt-4 max-w-md text-steel-300">
+              TruckFlow AI coordinates freight that real people are loading,
+              hauling, and delivering — dock crews, drivers, and dispatchers.
+              The AI clears the repetitive work; the physical operation, and
+              the judgment calls, stay with your team.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Dock crew", "Driver", "Dispatcher"].map((role) => (
+                <span
+                  key={role}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-steel-200"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+            <LoadingDockScene />
+          </div>
+        </div>
+      </section>
+
       {/* ================= AGENTS ================= */}
       <section id="agents" className="bg-white py-20 sm:py-24 scroll-mt-16">
         <div className="container-lg">
@@ -185,27 +218,30 @@ export default function LandingPage() {
       </section>
 
       {/* ================= DEMO CTA ================= */}
-      <section className="bg-navy-900 py-20 text-white sm:py-24">
-        <div className="container-lg">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+      <section className="overflow-hidden bg-navy-900 py-20 text-white sm:py-24">
+        <div className="container-lg grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="text-center lg:text-left">
             <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
               The Demo
             </p>
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
               Watch the AI execute the workflow
             </h2>
-            <p className="text-steel-300">
-              A 60–90 second walkthrough: a truck becomes available, the
-              agents find, analyze, negotiate, book, operate, and close the
-              load — narrated end to end.
+            <p className="mt-4 text-steel-300">
+              A cinematic walkthrough: a truck becomes available, the agents
+              find, analyze, negotiate, book, coordinate loading, travel,
+              document, and deliver the load — narrated end to end.
             </p>
             <button
               onClick={openDemo}
-              className="inline-flex items-center gap-2 rounded-xl bg-accent-teal px-8 py-4 text-sm font-bold text-navy-950 shadow-glow transition-transform hover:scale-[1.03] hover:bg-accent-glow"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent-teal px-8 py-4 text-sm font-bold text-navy-950 shadow-glow transition-transform hover:scale-[1.03] hover:bg-accent-glow"
             >
               <PlayCircle size={20} />
               WATCH AI DEMO
             </button>
+          </div>
+          <div className="mx-auto w-full max-w-lg opacity-90">
+            <TruckOnRoad />
           </div>
         </div>
       </section>
