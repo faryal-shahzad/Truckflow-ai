@@ -293,7 +293,7 @@ function AgentBadge({
   active?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2">
+    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-navy-700 px-4 py-2">
       <span
         className={`flex h-6 w-6 items-center justify-center rounded-full ${
           active ? "bg-accent-teal text-navy-950" : "bg-white/10 text-steel-300"
@@ -301,7 +301,7 @@ function AgentBadge({
       >
         <Icon size={13} />
       </span>
-      <span className="text-sm font-semibold">{label}</span>
+      <span className="text-sm font-semibold text-white">{label}</span>
       {active && (
         <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent-teal" />
       )}
@@ -329,7 +329,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
     case "TRUCK_AVAILABLE":
       return (
         <SceneShell eyebrow="Fleet Status" title="Truck #27 · Dallas, TX">
-          <div className="w-full max-w-sm rounded-xl border border-white/10 bg-white/5 p-5 text-left">
+          <div className="w-full max-w-sm rounded-xl border border-white/10 bg-navy-700 p-5 text-left">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 text-sm font-bold">
                 <TruckIcon size={15} className="text-accent-teal" /> Truck #27
@@ -380,7 +380,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
             {candidateLoads.map((l, i) => (
               <div
                 key={l.id}
-                className="animate-fade-in rounded-xl border border-white/10 bg-white/5 p-4"
+                className="animate-fade-in rounded-xl border border-white/10 bg-navy-700 p-4"
                 style={{ animationDelay: `${i * 0.25}s` }}
               >
                 <p className="mono text-[11px] text-steel-400">
@@ -408,7 +408,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
       return (
         <SceneShell eyebrow="Load Intelligence" title="Recommendation: Load #1847">
           <AgentBadge icon={Brain} label="Load Intelligence" />
-          <div className="w-full max-w-sm space-y-2 rounded-xl border border-white/10 bg-white/5 p-5 text-left">
+          <div className="w-full max-w-sm space-y-2 rounded-xl border border-white/10 bg-navy-700 p-5 text-left">
             <Row label="Score" value="91 / 100" highlight />
             <Row label="Recommended Counter" value={formatCurrency(3150)} />
             <Row label="Minimum Acceptable" value={formatCurrency(2950)} />
@@ -425,7 +425,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
         <SceneShell eyebrow="Rate Negotiator" title="Preparing broker message">
           <AgentBadge icon={Handshake} label="Rate Negotiator" />
           <div className="grid w-full max-w-md grid-cols-2 gap-3 text-left">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <div className="rounded-xl border border-white/10 bg-navy-700 p-4">
               <p className="text-xs text-steel-400">Broker Offer</p>
               <p className="mt-1 text-xl font-extrabold">{formatCurrency(2850)}</p>
             </div>
@@ -436,7 +436,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
               </p>
             </div>
           </div>
-          <div className="w-full max-w-md rounded-xl border border-white/10 bg-white/5 p-4 text-left text-sm text-steel-200">
+          <div className="w-full max-w-md rounded-xl border border-white/10 bg-navy-700 p-4 text-left text-sm text-steel-200">
             &ldquo;Hi, we can cover this load today. Given the deadhead and
             delivery requirements, can you do $3,150?&rdquo;
           </div>
@@ -446,7 +446,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
     case "BROKER_RESPONSE":
       return (
         <SceneShell eyebrow="Broker Reply" title="Broker responds">
-          <div className="w-full max-w-md rounded-xl border border-white/10 bg-white/5 p-4 text-left">
+          <div className="w-full max-w-md rounded-xl border border-white/10 bg-navy-700 p-4 text-left">
             <p className="text-xs font-semibold text-steel-400">BROKER</p>
             <p className="mt-1 text-lg font-semibold text-steel-100">
               &ldquo;Can you meet us at $3,000?&rdquo;
@@ -474,12 +474,10 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
 
     case "OPERATIONS":
       return (
-        <div className="mx-auto flex h-full max-w-2xl flex-col justify-center gap-5 animate-fade-in">
+        <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center gap-5 animate-fade-in">
+          <AgentBadge icon={Workflow} label="Operations Coordinator" />
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-teal">
-              Operations Coordinator
-            </p>
-            <h3 className="mt-2 text-2xl font-extrabold tracking-tight">
+            <h3 className="text-2xl font-extrabold tracking-tight">
               Coordinating the workflow
             </h3>
           </div>
@@ -487,7 +485,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
             {OPS_STAGES.map((s, i) => (
               <div key={s} className="flex items-center">
                 <span
-                  className="animate-fade-in rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-steel-200"
+                  className="animate-fade-in rounded-full border border-white/10 bg-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-200"
                   style={{ animationDelay: `${i * 0.35}s` }}
                 >
                   {s}
@@ -505,7 +503,7 @@ function StageScene({ stage }: { stage: DemoStageKey }) {
       return (
         <SceneShell eyebrow="Document AI" title="Extracting Rate Confirmation">
           <AgentBadge icon={FileScan} label="Document AI" />
-          <div className="grid w-full max-w-md grid-cols-2 gap-x-6 gap-y-2 rounded-xl border border-white/10 bg-white/5 p-5 text-left text-sm">
+          <div className="grid w-full max-w-md grid-cols-2 gap-x-6 gap-y-2 rounded-xl border border-white/10 bg-navy-700 p-5 text-left text-sm">
             <Field label="Load Number" value="1847" />
             <Field label="Broker" value="Summit Freight" />
             <Field label="Rate" value={formatCurrency(3000)} />

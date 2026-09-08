@@ -11,6 +11,8 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle2,
+  Truck as TruckIcon,
+  PackageCheck,
 } from "lucide-react";
 import { useDemo } from "@/lib/demo-context";
 import TruckHero from "@/components/TruckHero";
@@ -127,20 +129,36 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mx-auto mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          <div className="relative mx-auto mt-14 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+            <div className="absolute left-6 right-6 top-1/2 hidden h-px -translate-y-1/2 bg-steel-200 sm:block" />
+
+            <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-900 text-accent-teal ring-4 ring-steel-50">
+              <TruckIcon size={18} />
+            </div>
+            <ArrowRight size={16} className="relative z-10 text-steel-400" />
+
             {["Find", "Analyze", "Negotiate", "Book", "Operate", "Close"].map(
               (step, i, arr) => (
-                <div key={step} className="flex items-center gap-2">
+                <div key={step} className="relative z-10 flex items-center gap-2">
                   <div className="rounded-full bg-navy-900 px-5 py-2.5 text-sm font-bold text-white">
                     {step}
                   </div>
-                  {i < arr.length - 1 && (
-                    <ArrowRight size={16} className="text-steel-400" />
-                  )}
+                  <ArrowRight
+                    size={16}
+                    className={i < arr.length - 1 ? "text-steel-400" : "hidden"}
+                  />
                 </div>
               )
             )}
+
+            <ArrowRight size={16} className="relative z-10 text-steel-400" />
+            <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-teal text-navy-950 ring-4 ring-steel-50">
+              <PackageCheck size={18} />
+            </div>
           </div>
+          <p className="mt-4 text-center text-xs font-medium uppercase tracking-wide text-steel-400">
+            Truck available → Completed load
+          </p>
         </div>
       </section>
 
