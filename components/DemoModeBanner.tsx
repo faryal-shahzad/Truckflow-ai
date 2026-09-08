@@ -3,7 +3,7 @@ import { Sparkles } from "lucide-react";
 export default function DemoModeBanner({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-2.5 py-1 text-[11px] font-semibold text-accent-teal">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-accent-teal ring-1 ring-inset ring-white/10">
         <Sparkles size={11} />
         DEMO MODE
       </span>

@@ -26,10 +26,19 @@ const config: Config = {
           300: "#aab6c5",
           200: "#ccd4de",
           100: "#e6eaef",
+          50: "#f4f6f8",
+        },
+        canvas: {
+          DEFAULT: "#eef1f6",
+          muted: "#f5f7fa",
         },
         accent: {
-          teal: "#2dd4c8",
+          teal: "#14b8a6",
+          tealSoft: "#0f9c8d",
           blue: "#3b82f6",
+          cyan: "#0891b2",
+          sky: "#0369a1",
+          amber: "#b45309",
           glow: "#5eead4",
         },
       },
@@ -46,7 +55,8 @@ const config: Config = {
         card: "0 1px 2px rgba(8,12,20,0.04), 0 8px 24px -8px rgba(8,12,20,0.12)",
         "card-hover":
           "0 2px 8px rgba(8,12,20,0.08), 0 16px 40px -12px rgba(8,12,20,0.18)",
-        glow: "0 0 0 1px rgba(45,212,200,0.25), 0 0 24px rgba(45,212,200,0.15)",
+        glow: "0 0 0 1px rgba(20,184,166,0.18), 0 6px 20px -4px rgba(20,184,166,0.20)",
+        "nav-active": "inset 0 -2px 0 0 rgba(20,184,166,0.9)",
       },
       keyframes: {
         "fade-in": {

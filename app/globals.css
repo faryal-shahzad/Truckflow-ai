@@ -5,8 +5,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
-  --bg: #f6f7f9;
+  --bg: #eef1f6;
   --surface: #ffffff;
+  --surface-muted: #f5f7fa;
 }
 
 * {
@@ -21,6 +22,7 @@ body {
   background: var(--bg);
   color: #0d1220;
   font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
 }
 
 .mono {
@@ -37,9 +39,9 @@ body {
 
 .card {
   background: var(--surface);
-  border: 1px solid #e6eaef;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(8, 12, 20, 0.04);
+  border: 1px solid #e2e7ee;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(10, 14, 26, 0.03);
 }
 
 .card-hover {
@@ -47,9 +49,9 @@ body {
 }
 
 .card-hover:hover {
-  box-shadow: 0 12px 32px -12px rgba(8, 12, 20, 0.18);
+  box-shadow: 0 14px 32px -14px rgba(10, 14, 26, 0.16);
   transform: translateY(-2px);
-  border-color: #cfe9e6;
+  border-color: #c9dedb;
 }
 
 .dot {
@@ -69,5 +71,37 @@ body {
 }
 
 ::selection {
-  background: rgba(45, 212, 200, 0.25);
+  background: rgba(20, 184, 166, 0.22);
+}
+
+/* Typography system */
+.page-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: theme("colors.accent.tealSoft");
+}
+
+.page-title {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: theme("colors.navy.900");
+}
+
+.page-subtitle {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: theme("colors.steel.500");
+  margin-top: 0.25rem;
+}
+
+.section-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: theme("colors.steel.400");
 }

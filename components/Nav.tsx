@@ -15,6 +15,7 @@ const LINKS = [
   { href: "/operations", label: "Operations" },
   { href: "/documents", label: "Documents" },
   { href: "/analytics", label: "Analytics" },
+  { href: "/architecture", label: "Architecture" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -23,28 +24,28 @@ export default function Nav({ onWatchDemo }: { onWatchDemo: () => void }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-steel-100 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-navy-700/60 bg-navy-900/95 backdrop-blur-md">
       <div className="container-lg flex h-16 items-center justify-between gap-4">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-7">
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-accent-teal ring-1 ring-white/10">
               <Truck size={16} />
             </div>
-            <span className="text-[15px] font-extrabold tracking-tight text-navy-900">
+            <span className="text-[15px] font-extrabold tracking-tight text-white">
               TruckFlow <span className="text-accent-teal">AI</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
                   pathname === link.href
-                    ? "bg-steel-100 text-navy-900"
-                    : "text-steel-500 hover:bg-steel-50 hover:text-navy-900"
+                    ? "bg-white/10 text-white shadow-nav-active"
+                    : "text-steel-300 hover:bg-white/5 hover:text-white"
                 )}
               >
                 {link.label}
@@ -59,18 +60,18 @@ export default function Nav({ onWatchDemo }: { onWatchDemo: () => void }) {
           </div>
           <button
             onClick={onWatchDemo}
-            className="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent-teal px-4 py-2 text-sm font-semibold text-navy-950 transition-colors hover:bg-accent-glow"
           >
-            <PlayCircle size={16} className="text-accent-teal" />
+            <PlayCircle size={16} />
             Watch Demo
           </button>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-steel-100 text-xs font-bold text-navy-900">
+          <button className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white ring-1 ring-white/10">
             DA
           </button>
         </div>
 
         <button
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-navy-900 lg:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -79,7 +80,7 @@ export default function Nav({ onWatchDemo }: { onWatchDemo: () => void }) {
       </div>
 
       {open && (
-        <div className="border-t border-steel-100 bg-white px-4 pb-4 pt-2 lg:hidden">
+        <div className="border-t border-navy-700/60 bg-navy-900 px-4 pb-4 pt-2 lg:hidden">
           <nav className="flex flex-col gap-1">
             {LINKS.map((link) => (
               <Link
@@ -89,8 +90,8 @@ export default function Nav({ onWatchDemo }: { onWatchDemo: () => void }) {
                 className={cn(
                   "rounded-lg px-3 py-2.5 text-sm font-medium",
                   pathname === link.href
-                    ? "bg-steel-100 text-navy-900"
-                    : "text-steel-600"
+                    ? "bg-white/10 text-white"
+                    : "text-steel-300"
                 )}
               >
                 {link.label}
@@ -101,9 +102,9 @@ export default function Nav({ onWatchDemo }: { onWatchDemo: () => void }) {
                 setOpen(false);
                 onWatchDemo();
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-teal px-4 py-2.5 text-sm font-semibold text-navy-950"
             >
-              <PlayCircle size={16} className="text-accent-teal" />
+              <PlayCircle size={16} />
               Watch Demo
             </button>
           </nav>

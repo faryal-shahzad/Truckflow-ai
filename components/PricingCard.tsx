@@ -55,13 +55,7 @@ export default function PricingCard({
       <ul className="mt-6 flex-1 space-y-3">
         {features.map((f) => (
           <li key={f} className="flex items-start gap-2.5 text-sm">
-            <Check
-              size={16}
-              className={cn(
-                "mt-0.5 shrink-0",
-                featured ? "text-accent-teal" : "text-accent-teal"
-              )}
-            />
+            <Check size={16} className="mt-0.5 shrink-0 text-accent-teal" />
             <span className={featured ? "text-steel-200" : "text-steel-600"}>
               {f}
             </span>

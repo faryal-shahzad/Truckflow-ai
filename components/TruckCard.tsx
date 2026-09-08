@@ -12,7 +12,7 @@ export default function TruckCard({
   return (
     <button
       onClick={onClick}
-      className="card card-hover p-4 w-full text-left flex flex-col gap-3"
+      className="card card-hover p-5 w-full text-left flex flex-col gap-3.5"
     >
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2.5">

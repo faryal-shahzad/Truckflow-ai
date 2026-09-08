@@ -12,11 +12,14 @@ import {
   ShieldCheck,
   RotateCcw,
   Upload,
+  Truck as TruckIcon,
+  UserCheck,
 } from "lucide-react";
 import { agentService, NegotiationTurn } from "@/lib/agent-service";
 import { Load, LoadAnalysis, Truck } from "@/lib/types";
 import { trucks, loadHunterInputDefaults, brokerChecks } from "@/lib/demo-data";
-import { formatCurrency, formatRpm } from "@/lib/utils";
+import { cn, formatCurrency, formatRpm } from "@/lib/utils";
+import { AGENT_ACCENTS } from "@/lib/agent-icons";
 import LoadCard from "./LoadCard";
 import AgentActivity from "./AgentActivity";
 import WorkflowTimeline from "./WorkflowTimeline";
@@ -212,10 +215,33 @@ export default function OperatorConsole() {
       </div>
 
       <div className="space-y-5">
+        <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-steel-200 bg-white px-4 py-2.5 text-sm">
+          <TruckIcon size={14} className="text-steel-400" />
+          <span className="font-bold text-navy-900">Truck #{truck.number}</span>
+          <span className="text-steel-300">·</span>
+          <span className="text-steel-500">{truck.type}</span>
+          <span className="text-steel-300">·</span>
+          <span className="text-steel-500">{truck.location}</span>
+          {selectedLoad && (
+            <>
+              <span className="text-steel-300">·</span>
+              <span className="text-steel-500">Load #{selectedLoad.number}</span>
+            </>
+          )}
+          <span className="ml-auto">
+            <StatusBadge status={truck.status} />
+          </span>
+        </div>
+
         {step === "select" && (
           <div className="card p-6">
             <div className="mb-5 flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+              <div
+                className={cn(
+                  "flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900",
+                  AGENT_ACCENTS["load-hunter"].icon
+                )}
+              >
                 <Search size={16} />
               </div>
               <div>
@@ -282,9 +308,12 @@ export default function OperatorConsole() {
         {step === "results" && (
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-bold text-navy-900">
-                3 loads found for Truck #{truck.number}
-              </h3>
+              <div>
+                <p className="section-label">AI Discovered</p>
+                <h3 className="mt-0.5 text-base font-bold text-navy-900">
+                  3 loads found for Truck #{truck.number}
+                </h3>
+              </div>
               <StatusBadge status="ACTIVE" label="Load Hunter" />
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -299,7 +328,12 @@ export default function OperatorConsole() {
           <div className="grid gap-5 md:grid-cols-2">
             <div className="card p-6">
               <div className="mb-4 flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+                <div
+                  className={cn(
+                    "flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900",
+                    AGENT_ACCENTS["load-intelligence"].icon
+                  )}
+                >
                   <Sparkles size={16} />
                 </div>
                 <div>
@@ -347,7 +381,12 @@ export default function OperatorConsole() {
           <div className="grid gap-5 md:grid-cols-2">
             <div className="card p-6">
               <div className="mb-4 flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+                <div
+                  className={cn(
+                    "flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900",
+                    AGENT_ACCENTS["rate-negotiator"].icon
+                  )}
+                >
                   <Handshake size={16} />
                 </div>
                 <p className="text-sm font-bold text-navy-900">Rate Negotiator</p>
@@ -381,9 +420,12 @@ export default function OperatorConsole() {
               </div>
 
               <div className="mt-4">
-                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-steel-400">
-                  AI-Generated Message
-                </p>
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-steel-400">
+                    AI-Generated Message
+                  </p>
+                  {step === "negotiation" && <HumanApprovalTag />}
+                </div>
                 {editingMessage ? (
                   <textarea
                     value={message}
@@ -443,13 +485,16 @@ export default function OperatorConsole() {
                           Recommendation: ACCEPT {formatCurrency(brokerCounterValue)}
                         </p>
                       )}
-                      <button
-                        onClick={acceptAndBook}
-                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
-                      >
-                        <CheckCircle2 size={15} />
-                        Accept &amp; Book
-                      </button>
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <button
+                          onClick={acceptAndBook}
+                          className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+                        >
+                          <CheckCircle2 size={15} />
+                          Accept &amp; Book
+                        </button>
+                        <HumanApprovalTag />
+                      </div>
                     </>
                   )}
                 </div>
@@ -495,7 +540,12 @@ export default function OperatorConsole() {
         {step === "operations" && (
           <div className="card p-6">
             <div className="mb-5 flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+              <div
+                className={cn(
+                  "flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900",
+                  AGENT_ACCENTS["operations-coordinator"].icon
+                )}
+              >
                 <CheckCircle2 size={16} />
               </div>
               <div>
@@ -563,6 +613,15 @@ export default function OperatorConsole() {
         )}
       </div>
     </div>
+  );
+}
+
+function HumanApprovalTag() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20">
+      <UserCheck size={12} />
+      Human approval required
+    </span>
   );
 }
 

@@ -1,12 +1,13 @@
 import { Search, Brain, Handshake, Workflow, FileScan } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AGENT_ACCENTS } from "@/lib/agent-icons";
 
 const AGENTS = [
-  { name: "Load Hunter", icon: Search },
-  { name: "Load Intelligence", icon: Brain },
-  { name: "Rate Negotiator", icon: Handshake },
-  { name: "Operations Coordinator", icon: Workflow },
-  { name: "Document AI", icon: FileScan },
+  { key: "load-hunter" as const, name: "Load Hunter", icon: Search },
+  { key: "load-intelligence" as const, name: "Load Intelligence", icon: Brain },
+  { key: "rate-negotiator" as const, name: "Rate Negotiator", icon: Handshake },
+  { key: "operations-coordinator" as const, name: "Operations Coordinator", icon: Workflow },
+  { key: "document-ai" as const, name: "Document AI", icon: FileScan },
 ];
 
 const INTEGRATIONS = [
@@ -61,8 +62,8 @@ export default function ArchitectureDiagram() {
             key={a.name}
             className="flex flex-col items-center gap-2 rounded-xl border border-steel-200 bg-white p-4 text-center shadow-card"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-steel-100 text-navy-900">
-              <a.icon size={16} />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900">
+              <a.icon size={16} className={AGENT_ACCENTS[a.key].icon} />
             </div>
             <span className="text-xs font-semibold text-navy-900 leading-tight">
               {a.name}

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Agent } from "@/lib/types";
-import { AGENT_ICONS, AGENT_ROUTES } from "@/lib/agent-icons";
+import { cn } from "@/lib/utils";
+import { AGENT_ACCENTS, AGENT_ICONS, AGENT_ROUTES } from "@/lib/agent-icons";
 import StatusBadge from "./StatusBadge";
 
 export default function AgentCard({ agent }: { agent: Agent }) {
@@ -12,7 +13,12 @@ export default function AgentCard({ agent }: { agent: Agent }) {
       className="card card-hover group flex flex-col gap-5 p-6"
     >
       <div className="flex items-start justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-accent-teal">
+        <div
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900",
+            AGENT_ACCENTS[agent.key].icon
+          )}
+        >
           <Icon size={20} />
         </div>
         <StatusBadge status={agent.status} />
@@ -47,7 +53,7 @@ export default function AgentCard({ agent }: { agent: Agent }) {
           </p>
         </div>
         <div>
-          <p className="text-lg font-bold text-accent-teal">
+          <p className={cn("text-lg font-bold", AGENT_ACCENTS[agent.key].text)}>
             {agent.successMetricValue}
           </p>
           <p className="text-[11px] leading-tight text-steel-500">

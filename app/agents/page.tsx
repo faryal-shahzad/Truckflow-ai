@@ -8,10 +8,8 @@ export default function AgentsPage() {
     <div className="container-lg py-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-            AI Agent Center
-          </h1>
-          <p className="mt-1 text-sm text-steel-500">
+          <h1 className="page-title">AI Agent Center</h1>
+          <p className="page-subtitle">
             Five specialized agents working as one connected operations team.
           </p>
         </div>

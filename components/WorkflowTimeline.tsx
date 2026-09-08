@@ -33,7 +33,7 @@ export default function WorkflowTimeline({
                     "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors",
                     done && "border-accent-teal bg-accent-teal text-white",
                     active &&
-                      "border-accent-blue bg-accent-blue text-white animate-pulse-dot",
+                      "border-accent-blue bg-accent-blue text-white ring-4 ring-accent-blue/15",
                     !done && !active && "border-steel-200 bg-white text-steel-400"
                   )}
                 >
@@ -52,8 +52,8 @@ export default function WorkflowTimeline({
                 disabled={!onSelect}
                 onClick={() => onSelect?.(i)}
                 className={cn(
-                  "pb-6 text-left text-sm font-medium transition-colors",
-                  active ? "text-navy-900" : "text-steel-500",
+                  "pb-6 text-left text-sm font-semibold transition-colors",
+                  active ? "text-navy-900" : "text-steel-500 font-medium",
                   onSelect && "hover:text-navy-900"
                 )}
               >

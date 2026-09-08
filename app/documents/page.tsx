@@ -66,10 +66,8 @@ export default function DocumentsPage() {
   return (
     <div className="container-lg py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-          Documents
-        </h1>
-        <p className="mt-1 text-sm text-steel-500">
+        <h1 className="page-title">Documents</h1>
+        <p className="page-subtitle">
           Document AI extracts structured data from rate confirmations and
           updates load records automatically.
         </p>

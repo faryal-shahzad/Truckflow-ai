@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { agents, candidateLoads, documentExtractionDemo } from "@/lib/demo-data";
 import { AgentKey } from "@/lib/types";
-import { AGENT_ICONS } from "@/lib/agent-icons";
+import { AGENT_ACCENTS, AGENT_ICONS } from "@/lib/agent-icons";
 import StatusBadge from "@/components/StatusBadge";
 import AgentActivity from "@/components/AgentActivity";
 import LoadCard from "@/components/LoadCard";
@@ -63,13 +63,13 @@ export default function AgentDetailClient({ agentKey }: { agentKey: string }) {
       </Link>
 
       <div className="mb-6 flex flex-wrap items-center gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 text-accent-teal">
+        <div
+          className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 ${AGENT_ACCENTS[agent.key].icon}`}
+        >
           <Icon size={26} />
         </div>
         <div className="flex-1">
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-            {agent.name}
-          </h1>
+          <h1 className="page-title">{agent.name}</h1>
           <p className="text-sm text-steel-500">{agent.tagline}</p>
         </div>
         <StatusBadge status={agent.status} />
@@ -78,27 +78,21 @@ export default function AgentDetailClient({ agentKey }: { agentKey: string }) {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-1">
           <div className="card p-5">
-            <p className="text-xs font-bold uppercase tracking-wide text-steel-400">
-              Mission
-            </p>
+            <p className="section-label">Mission</p>
             <p className="mt-2 text-sm leading-relaxed text-steel-600">
               {agent.purpose}
             </p>
           </div>
 
           <div className="card p-5">
-            <p className="text-xs font-bold uppercase tracking-wide text-steel-400">
-              Current Task
-            </p>
+            <p className="section-label">Current Task</p>
             <p className="mt-2 text-sm font-semibold text-navy-900">
               {CURRENT_TASK[agent.key]}
             </p>
           </div>
 
           <div className="card p-5">
-            <p className="mb-3 text-xs font-bold uppercase tracking-wide text-steel-400">
-              Activity Feed
-            </p>
+            <p className="section-label mb-3">Activity Feed</p>
             <AgentActivity items={agent.activityFeed} activeIndex={activityIndex} />
           </div>
 

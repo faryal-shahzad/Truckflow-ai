@@ -69,7 +69,7 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <div className="relative">
+          <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-[0_1px_0_rgba(255,255,255,0.06)_inset] sm:p-8">
             <TruckHero />
           </div>
         </div>
@@ -79,9 +79,7 @@ export default function LandingPage() {
       <section className="border-b border-steel-100 bg-white py-20 sm:py-24">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              The Problem
-            </p>
+            <p className="page-eyebrow">The Problem</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Dispatch teams spend hours on repetitive operational work
             </h2>
@@ -119,9 +117,7 @@ export default function LandingPage() {
       <section className="bg-steel-50 py-20 sm:py-24">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              The Solution
-            </p>
+            <p className="page-eyebrow">The Solution</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               TruckFlow AI creates an AI operations team
             </h2>
@@ -152,9 +148,7 @@ export default function LandingPage() {
       <section id="agents" className="bg-white py-20 sm:py-24 scroll-mt-16">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              The Agents
-            </p>
+            <p className="page-eyebrow">The Agents</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Five specialized agents. One connected workflow.
             </h2>
@@ -202,9 +196,7 @@ export default function LandingPage() {
       <section className="bg-white py-20 sm:py-24">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              Business Value
-            </p>
+            <p className="page-eyebrow">Business Value</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Let your dispatchers handle exceptions — not repetitive work.
             </h2>
@@ -287,9 +279,7 @@ export default function LandingPage() {
       <section id="trust" className="bg-white py-20 sm:py-24 scroll-mt-16">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              Trust
-            </p>
+            <p className="page-eyebrow">Trust</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               AI does the repetitive work.
               <br />
@@ -327,9 +317,7 @@ export default function LandingPage() {
       <section id="pricing" className="bg-steel-50 py-20 sm:py-24 scroll-mt-16">
         <div className="container-lg">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-teal">
-              Pricing
-            </p>
+            <p className="page-eyebrow">Pricing</p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
               Simple packages
             </h2>

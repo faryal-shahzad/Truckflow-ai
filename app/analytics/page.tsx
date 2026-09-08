@@ -7,10 +7,8 @@ export default function AnalyticsPage() {
   return (
     <div className="container-lg py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-          Analytics
-        </h1>
-        <p className="mt-1 text-sm text-steel-500">
+        <h1 className="page-title">Analytics</h1>
+        <p className="page-subtitle">
           Business impact of the AI operations workflow this period.
         </p>
       </div>
@@ -29,6 +27,8 @@ export default function AnalyticsPage() {
           value={`${businessImpact.timeSavedHrsPerWeek} hrs/wk`}
           icon={Clock}
           accent
+          progress={(businessImpact.timeSavedHrsPerWeek / 40) * 100}
+          trend="of a 40-hr week"
         />
         <KPICard label="Loads Analyzed" value={String(businessImpact.loadsAnalyzed)} icon={Route} />
         <KPICard

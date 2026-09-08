@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Workflow } from "lucide-react";
 import { loadBoard } from "@/lib/demo-data";
+import { AGENT_ACCENTS } from "@/lib/agent-icons";
 import WorkflowTimeline from "@/components/WorkflowTimeline";
 import DemoModeBanner from "@/components/DemoModeBanner";
 import StatusBadge from "@/components/StatusBadge";
@@ -53,10 +54,8 @@ export default function OperationsPage() {
     <div className="container-lg py-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-            Operations
-          </h1>
-          <p className="mt-1 text-sm text-steel-500">
+          <h1 className="page-title">Operations</h1>
+          <p className="page-subtitle">
             The Operations Coordinator monitors every booked load through
             delivery — without manual chasing.
           </p>
@@ -73,7 +72,9 @@ export default function OperationsPage() {
           <div key={load.id} className="card p-6">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+                <div
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 ${AGENT_ACCENTS["operations-coordinator"].icon}`}
+                >
                   <Workflow size={16} />
                 </div>
                 <div>

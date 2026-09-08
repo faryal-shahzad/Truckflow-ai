@@ -16,10 +16,8 @@ export default function ArchitecturePage() {
   return (
     <div className="container-lg py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-          TruckFlow AI Architecture
-        </h1>
-        <p className="mt-1 text-sm text-steel-500">
+        <h1 className="page-title">TruckFlow AI Architecture</h1>
+        <p className="page-subtitle">
           How the orchestrator, agents, and future integrations fit together.
         </p>
       </div>

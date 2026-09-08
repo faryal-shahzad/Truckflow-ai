@@ -17,8 +17,8 @@ export default function TruckHero() {
             <stop offset="100%" stopColor="#dfe5ec" />
           </linearGradient>
           <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#2dd4c8" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2dd4c8" stopOpacity="0" />
+            <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#14b8a6" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -26,7 +26,7 @@ export default function TruckHero() {
         <ellipse cx="460" cy="260" rx="380" ry="180" fill="url(#glow)" />
 
         {/* route grid lines */}
-        <g stroke="#2dd4c8" strokeOpacity="0.18" strokeWidth="1.5">
+        <g stroke="#14b8a6" strokeOpacity="0.18" strokeWidth="1.5">
           <line x1="0" y1="120" x2="900" y2="120" />
           <line x1="0" y1="180" x2="900" y2="180" />
         </g>
@@ -44,8 +44,8 @@ export default function TruckHero() {
 
         {/* location pins */}
         <g>
-          <circle cx="120" cy="292" r="5" fill="#2dd4c8" />
-          <circle cx="120" cy="292" r="10" fill="#2dd4c8" fillOpacity="0.25" />
+          <circle cx="120" cy="292" r="5" fill="#14b8a6" />
+          <circle cx="120" cy="292" r="10" fill="#14b8a6" fillOpacity="0.25" />
           <circle cx="790" cy="286" r="5" fill="#3b82f6" />
           <circle cx="790" cy="286" r="10" fill="#3b82f6" fillOpacity="0.25" />
         </g>

@@ -16,10 +16,8 @@ export default function DashboardPage() {
     <div className="container-lg py-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
-            TruckFlow Command Center
-          </h1>
-          <p className="mt-1 text-sm text-steel-500">
+          <h1 className="page-title">TruckFlow Command Center</h1>
+          <p className="page-subtitle">
             {mode === "manager"
               ? "Fleet-wide overview of trucks, loads, and AI agent activity."
               : "Live operator console — work one truck through the full AI workflow."}
@@ -27,7 +25,7 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="inline-flex rounded-xl bg-steel-100 p-1">
+          <div className="inline-flex rounded-xl border border-steel-200 bg-white p-1 shadow-card">
             <ModeButton
               icon={Building2}
               label="Manager Mode"
@@ -71,10 +69,12 @@ function ModeButton({
       onClick={onClick}
       className={cn(
         "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
-        active ? "bg-white text-navy-900 shadow-sm" : "text-steel-500 hover:text-navy-900"
+        active
+          ? "bg-navy-900 text-white"
+          : "text-steel-500 hover:bg-steel-50 hover:text-navy-900"
       )}
     >
-      <Icon size={15} />
+      <Icon size={15} className={active ? "text-accent-teal" : ""} />
       {label}
     </button>
   );

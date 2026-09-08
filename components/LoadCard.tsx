@@ -87,7 +87,7 @@ export default function LoadCard({
                 cy="18"
                 r="15.5"
                 fill="none"
-                stroke={load.score >= 85 ? "#2dd4c8" : load.score >= 70 ? "#3b82f6" : "#94a3b8"}
+                stroke={load.score >= 85 ? "#14b8a6" : load.score >= 70 ? "#3b82f6" : "#94a3b8"}
                 strokeWidth="3"
                 strokeDasharray={`${(load.score / 100) * 97.4} 97.4`}
                 strokeLinecap="round"

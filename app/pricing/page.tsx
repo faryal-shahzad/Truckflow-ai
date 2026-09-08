@@ -5,7 +5,8 @@ export default function PricingPage() {
   return (
     <div className="container-lg py-8">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-navy-900">
+        <p className="page-eyebrow">Pricing</p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy-900">
           Simple, transparent packages
         </h1>
         <p className="mt-3 text-sm text-steel-500">

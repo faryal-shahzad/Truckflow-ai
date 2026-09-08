@@ -13,9 +13,9 @@ import KPICard from "./KPICard";
 import TruckCard from "./TruckCard";
 import StatusBadge from "./StatusBadge";
 import WorkflowTimeline from "./WorkflowTimeline";
-import { AGENT_ICONS } from "@/lib/agent-icons";
+import { AGENT_ACCENTS, AGENT_ICONS } from "@/lib/agent-icons";
 import { agents, kpis, trucks } from "@/lib/demo-data";
-import { formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency } from "@/lib/utils";
 
 const WORKFLOW_STAGES = [
   { key: "available", label: "Truck Available", blurb: "6 trucks currently open for freight across the fleet." },
@@ -50,9 +50,12 @@ export default function ManagerView() {
       {/* Active load workflow */}
       <div className="card p-6">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-base font-bold text-navy-900">
-            Active Load Workflow
-          </h2>
+          <div>
+            <p className="section-label">Live Workflow</p>
+            <h2 className="mt-0.5 text-base font-bold text-navy-900">
+              Active Load Workflow
+            </h2>
+          </div>
           <span className="text-xs font-medium text-steel-400">
             Click a stage for details
           </span>
@@ -62,7 +65,7 @@ export default function ManagerView() {
           activeIndex={activeStage}
           onSelect={setActiveStage}
         />
-        <div className="mt-5 rounded-xl bg-steel-50 p-4 text-sm text-steel-600 animate-fade-in" key={activeStage}>
+        <div className="mt-5 rounded-xl bg-canvas-muted p-4 text-sm text-steel-600 animate-fade-in" key={activeStage}>
           <span className="font-semibold text-navy-900">
             {WORKFLOW_STAGES[activeStage].label}:{" "}
           </span>
@@ -74,7 +77,10 @@ export default function ManagerView() {
         {/* Active trucks */}
         <div className="lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">Active Trucks</h2>
+            <div>
+              <p className="section-label">Fleet</p>
+              <h2 className="mt-0.5 text-base font-bold text-navy-900">Active Trucks</h2>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {trucks.map((t) => (
@@ -85,8 +91,11 @@ export default function ManagerView() {
 
         {/* Agent status */}
         <div>
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-navy-900">AI Agent Status</h2>
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <p className="section-label">Operations Team</p>
+              <h2 className="mt-0.5 text-base font-bold text-navy-900">AI Agent Status</h2>
+            </div>
             <StatusBadge status="ONLINE" label="AI Operations: Online" />
           </div>
           <div className="card divide-y divide-steel-100">
@@ -94,7 +103,12 @@ export default function ManagerView() {
               const Icon = AGENT_ICONS[agent.key];
               return (
                 <div key={agent.key} className="flex items-center gap-3 p-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+                  <div
+                    className={cn(
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900",
+                      AGENT_ACCENTS[agent.key].icon
+                    )}
+                  >
                     <Icon size={16} />
                   </div>
                   <span className="flex-1 text-sm font-semibold text-navy-900">

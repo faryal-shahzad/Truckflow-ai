@@ -3,6 +3,7 @@
 import { CheckCircle2, FileText, Loader2 } from "lucide-react";
 import { DocumentExtractionResult } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
+import { AGENT_ACCENTS } from "@/lib/agent-icons";
 
 export default function DocumentExtraction({
   processing,
@@ -16,7 +17,9 @@ export default function DocumentExtraction({
   return (
     <div className="card p-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-accent-teal">
+        <div
+          className={`flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 ${AGENT_ACCENTS["document-ai"].icon}`}
+        >
           <FileText size={18} />
         </div>
         <div>
